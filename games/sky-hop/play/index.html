@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#faf6e9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>纸上蹦蹦 · Sky Hop</title>
+  <link rel="icon" href="../../../assets/bunny-BhGv4t_4.svg">
+<!--
+Movement, platform and projectile logic adapted from:
+https://github.com/takosenpai2687/doodle-jump
+(js/config.js, js/doodler.js, js/platform.js, js/bullet.js)
+MIT License
+
+Copyright (c) 2020 Jeremy9863
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+  <script type="module" crossorigin src="../../../assets/index-C252eUni.js"></script>
+  <link rel="modulepreload" crossorigin href="../../../assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="modulepreload" crossorigin href="../../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="../../../assets/index-Bg0gc2Qv.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+  <defs>
+    <symbol id="volume" viewBox="0 0 32 32"><path fill="currentColor" d="M4 12Q4 10 6 10H10L17 4Q19 3 19 6V26Q19 29 17 28L10 22H6Q4 22 4 20Z"/><path d="M23 11Q27 16 23 21M26 6Q34 15 26 26"/></symbol>
+    <symbol id="muted" viewBox="0 0 32 32"><path fill="currentColor" d="M3 12Q3 10 5 10H9L16 4Q18 3 18 6V26Q18 29 16 28L9 22H5Q3 22 3 20Z"/><path d="M23 12L30 20 M30 12L23 20"/></symbol>
+    <symbol id="question" viewBox="0 0 32 32"><path stroke-width="4.5" d="M9 10C10 1 25 2 24 11C23 17 16 15 16 21"/><circle cx="16" cy="27" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="infinity" viewBox="0 0 36 32"><path d="M18 16C13 8 3 2 2 16Q2 28 12 22L23 10Q32 3 34 15Q35 27 25 23Z" stroke-width="3.1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M6 10V7C6-1 18 0 18 7V10"/><path d="M3 11L21 10L20 21L3 22Z" fill="currentColor"/><path d="M12 15v2" stroke="var(--cream)"/></symbol>
+    <symbol id="tick" viewBox="0 0 30 30"><path d="M3 14L11 24Q25 5 28 4" stroke-width="4"/></symbol>
+    <symbol id="book-icon" viewBox="0 0 32 32"><path d="M3 5H13V14H3ZM19 5H29V14H19ZM3 19H13V28H3ZM19 19H29V28H19Z"/></symbol>
+    <symbol id="world0" viewBox="0 0 50 34">
+      <circle cx="33" cy="13" r="9" fill="#f1c24e"/><path d="M1 29Q14 10 30 22Q42 18 48 28Z" fill="#aac65c"/><path d="M9 20L5 16M10 20L11 12M30 29L31 25M33 29L36 25"/>
+    </symbol>
+    <symbol id="world1" viewBox="0 0 50 34">
+      <g transform="rotate(-19 26 17)"><circle cx="25" cy="17" r="14" fill="#b5addd"/><path d="M11 12Q-12 25 26 23T39 13L38 17Q21 22 11 17Z" fill="#f4d276"/><path d="M20 9H28M24 28H31"/></g>
+    </symbol>
+    <symbol id="world2" viewBox="0 0 50 34">
+      <path d="M5 24Q14 21 21 10T43 10Q31 6 31 21Q38 26 47 19Q42 36 6 30Z" fill="#7ec8d2"/><path d="M13 27Q18 26 22 18M16 6L14 3M11 12L4 10M32 27H39"/>
+    </symbol>
+    <symbol id="world3" viewBox="0 0 50 34">
+      <path d="M2 29L14 11L18 15L25 4L48 28Z" fill="#dfaa9c"/><path d="M16 19L25 4L36 17L30 15L24 19L21 14Z" fill="#fffdf3"/><path d="M8 28L14 20M13 29L19 21M19 28L22 24"/>
+    </symbol>
+    <symbol id="trophy" viewBox="0 0 36 36"><path d="M9 7H3Q3 19 13 18M27 7H33Q33 19 23 18" fill="#ffde57"/><path fill="#ffbc39" d="M8 4Q7 20 16 22L15 27L10 29V32H26V29L21 27L20 22Q29 20 28 4Z"/><path d="M11 7L12 13" stroke="white"/><path d="M18 8L20 11L24 12L21 15L21 18L18 16L15 18V15L12 12L16 11Z" fill="#fff4a2" stroke="none"/></symbol>
+    <symbol id="play" viewBox="0 0 32 32"><path stroke-width="3" fill="#fffef6" d="M7 6Q7 2 11 4L27 14Q30 16 27 19L12 29Q7 31 7 26Z"/></symbol>
+    <symbol id="chev" viewBox="0 0 32 32"><path stroke-width="5" d="M19.5 6.5L10 16L20 25"/></symbol>
+    <symbol id="pause" viewBox="0 0 32 32"><rect stroke="none" fill="currentColor" x="6" y="4" width="7.5" height="24" rx="2.8"/><rect stroke="none" fill="currentColor" x="19" y="4" width="7.5" height="24" rx="2.8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 48 48"><path stroke-width="2.8" fill="#c5dc70" d="M22 6Q25 4 25 9L25 16L40 16Q44 16 44 21L44 29Q44 32 40 32H25L25 40Q25 44 21 42L4 26Q2 24 5 21Z"/><path stroke="#fffce5" stroke-width="2" d="M11 22L20 13M29 20L38 20"/><path stroke-width="1.2" d="M36 31l4-6m-9 6 3-4"/></symbol>
+    <symbol id="star" viewBox="0 0 36 36"><path fill="#ffda45" d="M15 5Q18 0 21 5L24 11L31 12Q36 13 32 18L27 23L28 30Q29 35 24 33L18 29L11 33Q6 35 7 30L8 23L3 18Q0 14 5 12L12 11Z"/><path stroke="#fff9b2" d="M17 9L15 13"/></symbol>
+    <symbol id="fire" viewBox="0 0 48 48"><path d="M10 31L6 36M16 35L10 42M22 39L20 42" stroke-width="3.5"/><path stroke-width="3.2" fill="#fff9dd" d="M25 6Q28 1 31 7L34 14L42 15Q47 16 43 20L37 26L38 34Q39 39 34 37L27 33L20 37Q15 39 16 34L17 26L11 20Q8 15 13 15L21 14Z"/></symbol>
+    <symbol id="flag" viewBox="0 0 36 36"><path d="M7 4V32" stroke-width="3"/><path d="M7 5Q12 2 20 5T32 5L30 13L32 20Q26 24 20 21T7 21Z" fill="#ff8355"/><path d="M11 9L14 9" stroke="#fff"/></symbol>
+    <symbol id="cross" viewBox="0 0 32 32"><path stroke-width="4" d="M7 7L25 25M25 7L7 25"/></symbol>
+    <symbol id="home-icon" viewBox="0 0 32 32"><path d="M6 14V27H13V20H19V27H26V14M2 16L16 4L30 16" stroke-width="3"/></symbol>
+    <symbol id="retry" viewBox="0 0 32 32"><path d="M5 13A11 11 0 1 1 7 23M4 5V14H13" stroke-width="3.5"/></symbol>
+    <symbol id="swap" viewBox="0 0 32 32"><path d="M5 10H27L21 4M27 22H5L11 28" stroke-width="3"/></symbol>
+    <symbol id="shield" viewBox="0 0 36 36"><path fill="#76e4ff" d="M18 3L31 8Q32 25 18 33Q4 25 5 8Z"/><path d="M11 16L16 21L25 12" stroke="white" stroke-width="3.5"/></symbol>
+    <symbol id="charge" viewBox="0 0 36 36"><path fill="#fffbed" d="M18 3L31 8Q32 25 18 33Q4 25 5 8Z"/><path fill="#ffda45" stroke-width="1.4" d="M18 9L21 14L27 15L23 19L24 24L18 21L12 24L13 19L9 15L15 14Z"/></symbol>
+  </defs>
+</svg>
+<main id="app" data-screen="home">
+  <canvas id="paper" aria-hidden="true"></canvas>
+  <canvas id="scene" aria-label="纸上蹦蹦游戏画面"></canvas>
+  <header id="hud">
+    <div id="best" class="badge"><svg><use href="#trophy"/></svg><span class="best-label">最高</span><strong>0</strong> m</div>
+    <div id="height" class="badge"><svg><use href="#flag"/></svg><strong>0</strong><span id="target"></span> m</div>
+    <div id="stage-info" hidden><span id="stage-label"></span><div id="track"><i></i></div></div>
+    <div id="stars" class="badge"><svg><use href="#star"/></svg><strong>0</strong><span>/5</span></div>
+    <button id="sound" class="round" aria-label="关闭音效"><svg><use href="#volume"/></svg></button>
+    <button id="help" class="round" aria-label="玩法说明"><svg><use href="#question"/></svg></button>
+    <button id="stop" class="round" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+  </header>
+  <section id="menu" aria-label="首页">
+    <h1 aria-label="纸上蹦蹦">
+      <svg id="logo" viewBox="0 0 470 147" aria-hidden="true">
+        <defs>
+          <path id="zhi" d="M24 7L8 33L31 31M35 21L10 62L34 57M8 88L35 76M84 7L50 15L50 91L65 81M51 47L92 43M72 16Q72 78 90 92L96 74M70 90L75 95"/>
+          <path id="shang" d="M48 7L48 86M50 42L84 39M8 89L86 87"/>
+          <path id="beng" d="M5 11L27 9L27 37L6 38ZM18 39V81M19 57L30 56M5 56L6 85M3 88L30 78M41 9L41 25L92 24L92 8M66 3L66 24M36 91Q41 82 41 65V40L61 39V89L54 87M42 56H59M42 71H59M67 92Q72 81 72 66V39L93 38V91L85 88M74 55H91M74 70H90"/>
+          <g id="wordmark">
+            <use href="#zhi" transform="translate(12 19) rotate(-6)" stroke-width="12"/>
+            <use href="#shang" transform="translate(126 7) rotate(2)" stroke-width="14"/>
+            <use href="#beng" transform="translate(234 14) rotate(-4)" stroke-width="10"/>
+            <use href="#beng" transform="translate(356 3) rotate(5)" stroke-width="10"/>
+          </g>
+        </defs>
+        <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <use href="#wordmark"/>
+          <use href="#wordmark" opacity=".4" transform="translate(1.7 1.8)"/>
+          <path d="M58 131Q225 105 419 124Q196 116 132 138" stroke-width="4.4"/>
+          <path d="M367 134L434 126M28 133L47 131" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </h1>
+    <div id="modes">
+      <button id="campaign" class="primary"><svg><use href="#flag"/></svg>闯关模式</button>
+      <button id="play-btn" class="primary"><svg><use href="#infinity"/></svg>无尽模式</button>
+    </div>
+    <div id="themes" role="group" aria-label="无尽模式场景选择">
+      <button id="prev" class="round" aria-label="上一个场景"><svg><use href="#chev"/></svg></button>
+      <div><span id="theme-name" aria-live="polite">晴空草地</span><div id="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></div></div>
+      <button id="next" class="round" aria-label="下一个场景"><svg class="flip"><use href="#chev"/></svg></button>
+    </div>
+  </section>
+  <section id="book" aria-label="闯关选关" hidden>
+    <div class="book-head">
+      <button id="back" class="round" aria-label="返回主页"><svg><use href="#chev"/></svg></button>
+      <h2>闯关模式</h2>
+      <span id="cleared"></span>
+    </div>
+    <div id="chapters"></div>
+    <div class="book-foot">
+      <div id="goal-text"></div>
+      <button id="continue" class="primary"><svg><use href="#play"/></svg><span></span></button>
+    </div>
+  </section>
+  <section id="pad" aria-label="游戏按键">
+    <div id="arrows">
+      <button id="left" data-key="-1" class="key" aria-label="向左移动"><svg><use href="#arrow"/></svg></button>
+      <button id="right" data-key="1" class="key" aria-label="向右移动"><svg class="flip"><use href="#arrow"/></svg></button>
+    </div>
+    <button id="shoot" data-key="fire" class="key" aria-label="发射星星，长按连发"><svg><use href="#fire"/></svg></button>
+  </section>
+  <aside id="notice" aria-live="polite" hidden></aside>
+  <div id="overlay" hidden>
+    <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button id="close" class="round" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+      <div id="details">
+        <h2 id="dialog-title"></h2>
+        <div id="tips">
+          <p><svg><use href="#flag"/></svg><span>闯关时跳过红旗线就能解锁下一关。无尽模式可在首页切换场景，挑战最高纪录。</span></p>
+          <p><svg><use href="#arrow"/></svg><span>落地自动跳跃，按住方向键移动。穿过屏幕边缘会从另一侧出现。</span></p>
+          <p><svg><use href="#fire"/></svg><span>按住星弹键连发，或轻点画面瞄准。可以踩怪物，记得绕开漩涡。</span></p>
+          <p><svg><use href="#star"/></svg><span>集齐 5 颗星获得护盾，能抵挡一次撞击或跌落。护盾不能叠加。</span></p>
+          <p class="keyboard">键盘可用 ← → 移动，空格射击，P 暂停。</p>
+        </div>
+        <div id="stage-caption" hidden></div>
+        <div id="result"><strong id="meters"></strong> m <div id="summary"></div></div>
+        <div id="collection" hidden><svg><use href="#star"/></svg><span></span></div>
+      </div>
+      <div id="actions">
+        <button id="hand" class="soft"><svg><use href="#swap"/></svg><span></span></button>
+        <button id="action" class="primary"><svg><use href="#play"/></svg><span></span></button>
+        <button id="offer" hidden>
+          <svg><use href="#retry"/></svg><span></span>
+          <small><svg><use href="#play"/></svg><b></b></small>
+        </button>
+        <div id="reward-note" role="status" hidden>日期或领取次数已变化，请重新选择</div>
+        <div id="secondary">
+          <button id="again" class="soft"><svg><use href="#retry"/></svg>重来</button>
+          <button id="levels-btn" class="soft"><svg><use href="#book-icon"/></svg>选关</button>
+          <button id="home" class="soft"><svg><use href="#home-icon"/></svg>主页</button>
+        </div>
+      </div>
+      <div id="reel" hidden>
+        <div id="poster">
+          <svg viewBox="0 0 300 170" aria-hidden="true" stroke="#252633" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
+            <rect width="300" height="170" fill="#363d59"/>
+            <g stroke="#fff2b9" stroke-width="1.5">
+              <path d="M21 39h8m-4-4v8M90 65h7m-3-4v8M197 29h7m-4-4v8M224 77h6m-3-3v6M275 44h8m-4-4v8M63 15h5m-2-3v6"/>
+              <path d="M251 13q-11 27 16 27Q242 62 231 35Q227 17 251 13Z" fill="#ffe796"/>
+            </g>
+            <path d="M0 130L35 68L62 100L81 82L126 130L202 73L221 100L260 64L300 111V170H0Z" fill="#696980"/>
+            <path d="M0 93L19 84L85 129L118 96L211 131L276 90L300 107V170H0Z" fill="#aa8390"/>
+            <path d="M121 151L123 57H176L180 154" fill="#eeb37f"/>
+            <path d="M113 59L150 12L186 58Z" fill="#b95446"/>
+            <path d="M150 15V4L163 7L150 11Z" fill="#ffe38d"/>
+            <circle cx="150" cy="85" r="20" fill="#ffe693"/>
+            <path d="M150 71V85L161 89M121 112L178 111M125 66l4-4m-4 9 9-9"/>
+            <path d="M14 165V126L51 96L87 124V165M208 164V120L253 94L290 121V164" fill="#e8ad8f"/>
+            <path d="M5 125L50 90L96 124L87 129L50 101L13 131ZM198 120L251 86L300 121L289 127L251 99L208 128Z" fill="#b95446"/>
+            <path d="M32 134h12v15H32zM58 134h12v15H58zM139 150v-16q11-21 22 0v16M226 131h13v14h-13zM259 131h14v14h-14z" fill="#393c52"/>
+            <g id="lights" fill="#fff3a0">
+              <path d="M32 134h12v15H32zM58 134h12v15H58zM139 150v-16q11-21 22 0v16M226 131h13v14h-13zM259 131h14v14h-14z"/>
+            </g>
+            <path d="M0 158Q76 147 144 149T300 153V170H0Z" fill="#343b50"/>
+          </svg>
+          <strong>暖居 · 点灯时刻</strong>
+        </div>
+        <div id="reel-info">
+          <h2 id="ad-title">模拟广告</h2>
+          <div id="reward-copy"></div>
+          <div id="ad-track"><i></i></div>
+          <div id="remaining"></div>
+          <button id="cancel-ad" class="soft"><svg><use href="#cross"/></svg>提前关闭，放弃奖励</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+
+
+</body>
+</html>

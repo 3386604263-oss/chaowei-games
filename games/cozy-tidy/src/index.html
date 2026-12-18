@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#734129">
+<title>暖居收纳屋 · 六关试玩</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="../../../assets/index-5HhMlWJv.js"></script>
+  <link rel="modulepreload" crossorigin href="../../../assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="modulepreload" crossorigin href="../../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="../../../assets/index-Dc_ttiNk.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+<defs>
+<symbol id="menu" viewBox="0 0 32 32"><path d="M6 8h20M6 16h20M6 24h20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="audio" viewBox="0 0 32 32"><path d="M3 11h6l8-7v24l-8-7H3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 11q5 5 0 10M26 6q9 10 0 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="quiet" viewBox="0 0 32 32"><path d="M3 11h6l8-7v24l-8-7H3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m22 12 7 8m0-8-7 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="check" viewBox="0 0 32 32"><path d="M5 17l8 8L27 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="x" viewBox="0 0 32 32"><path d="m8 8 16 16M8 24 24 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="undoIcon" viewBox="0 0 48 48">
+ <path d="M6 20 22 6v9c17 0 23 9 19 19-2 5-9 9-16 8l-1-6c13-2 13-12-2-11v9Z" stroke="#854421" stroke-width="3" stroke-linejoin="round" fill="#72d6da"/>
+ <path d="M13 19l6-5m9 5q7 1 9 6" fill="none" stroke="#ecffff" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="idea" viewBox="0 0 48 48">
+ <g stroke="#8a4817" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+ <path fill="#ffcc3d" d="M18 35c-1-6-8-7-8-16a14 14 0 1 1 28 0c0 9-7 10-8 16Z"/>
+ <path d="M21 34v-7l-2-4m8 11v-7l2-4" fill="none" stroke="#e27718"/>
+ <path d="M15 17q1-6 7-7" stroke="#fffad0" stroke-width="4" fill="none"/>
+ <path d="M18 34h12v6l-4 4h-4l-4-4Z" fill="#9fbbc2"/>
+ <path d="M18 38h12M3 9l2 2M43 11l2-2M3 24l2-1m38 0 2 1" fill="none"/></g>
+</symbol>
+<symbol id="paw" viewBox="0 0 38 36">
+ <g fill="currentColor"><ellipse cx="6" cy="14" rx="4.2" ry="5.9" transform="rotate(-23 6 14)"/><ellipse cx="14" cy="7" rx="4.3" ry="6" transform="rotate(-10 14 7)"/><ellipse cx="24" cy="7" rx="4.3" ry="6" transform="rotate(10 24 7)"/><ellipse cx="32" cy="14" rx="4.2" ry="5.9" transform="rotate(23 32 14)"/><path d="M19 14c5 0 7 5 11 10 4 6-1 12-8 9q-3-1-6 0C9 36 4 30 8 24c4-5 6-10 11-10Z"/></g>
+</symbol>
+</defs></svg>
+<div class="backdrop"></div>
+<main id="game" aria-label="暖居收纳屋">
+  <section id="room" aria-label="点选要收纳的物品">
+    <header>
+      <button id="options" class="round" aria-label="菜单、选关与玩法"><svg><use href="#menu"/></svg></button>
+      <div class="badge">
+        <h1><span id="number"></span><span id="roomname"></span></h1>
+        <div class="meter"><i id="progress"></i><b id="score"></b></div>
+      </div>
+      <button id="sound" class="round" aria-label="关闭音效"><svg><use href="#audio"/></svg></button>
+    </header>
+    <div id="pieces"></div>
+    <output id="toast" aria-live="polite"></output>
+  </section>
+  <section class="cabinet" aria-label="收纳台">
+    <div class="baskets">
+      <button class="basket" id="b0"></button>
+      <button class="basket" id="b1"></button>
+    </div>
+    <div id="tip" role="status"></div>
+    <div class="controls">
+      <button id="undo" class="tool" aria-label="撤销"><svg><use href="#undoIcon"/></svg>撤销</button>
+      <div class="storage">
+        <div class="tray" id="tray"></div>
+        <div class="caption" id="trayinfo"></div>
+      </div>
+      <button id="hint" class="tool" aria-label="提示"><svg><use href="#idea"/></svg>提示</button>
+    </div>
+  </section>
+  <dialog id="modal" aria-labelledby="heading"></dialog>
+</main>
+
+</body>
+</html>

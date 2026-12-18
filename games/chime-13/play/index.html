@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102734">
+<title>暖居·点灯时刻 V1.1 · 超维物联</title>
+<link rel="icon" href="../../../assets/clock-C3pskjzW.svg">
+  <script type="module" crossorigin src="../../../assets/index-KzA9KHzp.js"></script>
+  <link rel="modulepreload" crossorigin href="../../../assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="modulepreload" crossorigin href="../../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="../../../assets/index-BZlT7GEK.css">
+</head>
+<body>
+<main id="home">
+  <header class="top">
+    <div class="wordmark"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor">
+      <path d="M10 36C7 7 44 1 53 24 M54 28Q57 42 45 51Q43 53 41 51L32 43L23 51Q21 53 19 51Q12 46 11 40" stroke-width="8" stroke-linejoin="round"/>
+      <circle cx="32" cy="31" r="6.5" stroke-width="2.7"/><circle cx="32" cy="31" r="2.7" fill="currentColor" stroke="none"/>
+    </svg>超维物联</div>
+    <div class="tools">
+      <button id="wallet" data-action="closet" title="星光装扮"><span data-icon="star"></span><b id="balance">0</b></button>
+      <button data-action="records" data-icon="trophy" title="我的战绩" aria-label="我的战绩"></button>
+      <button data-action="settings" data-icon="settings" aria-label="声音与设置" title="声音与设置"></button>
+    </div>
+  </header>
+  <section class="lobby" aria-label="暖居·点灯时刻">
+    <div class="harbour">
+      <div id="homeTown"></div>
+      <div class="title">
+        <div class="imprint"><span id="logo" aria-hidden="true"></span>暖居</div>
+        <h1>点灯时刻</h1>
+        <p>指针一转，万家灯火</p>
+      </div>
+      <button id="townOpen" data-action="town">
+        <span class="townTitle"><strong>点亮万家</strong><span id="houseCount"></span><span data-icon="right"></span></span>
+        <span class="townProgress" aria-hidden="true"><i id="lightProgress"></i></span>
+      </button>
+    </div>
+    <div class="games">
+      <button id="resumeCard" data-action="restore" hidden></button>
+      <nav id="modes" aria-label="选择游戏模式"></nav>
+    </div>
+  </section>
+  <nav class="quick" aria-label="小镇服务">
+    <button id="dailyGift" data-action="check"><span data-icon="gift"></span><b id="signName">每日签到</b></button>
+    <button id="bagLink" data-action="bag"><span data-icon="bag"></span><b id="bagLabel">道具背包</b></button>
+    <button id="supply" data-action="truck"><span data-icon="truck"></span>补给车</button>
+    <button id="homeNote" data-action="tutorial"></button>
+    <button data-action="guide"><span data-icon="help"></span>玩法</button>
+  </nav>
+</main>
+<main id="game" hidden>
+  <div id="deck">
+    <header class="top">
+      <button data-action="back" data-icon="back" aria-label="返回大厅"></button>
+      <button id="stage" data-action="levels"><b id="modeLabel"></b><span id="levelLabel"></span></button>
+      <div class="tools">
+        <button data-action="sound" data-icon="sound" aria-label="声音"></button>
+        <button data-action="pause" data-icon="pause" aria-label="暂停"></button>
+      </div>
+    </header>
+    <div id="hud">
+      <div><small id="timeLabel">剩余时间</small><b id="time"></b></div>
+      <div><small>得分</small><b id="score"></b></div>
+      <div><small>剩余目标</small><b id="left"></b></div>
+    </div>
+    <div id="meter"><span id="meterIcon" data-icon="bell"></span><div id="bars"></div><span id="meterText">0 / 13</span></div>
+    <div id="board"><canvas id="field" aria-label="点按发射" role="button" tabindex="0"></canvas>
+      <div id="countdown" hidden></div>
+    </div>
+    <div id="info">
+      <div id="gameTown"></div>
+      <div id="ability"></div><div id="tip"></div>
+      <div id="notice" aria-live="polite"></div>
+      <button id="launch"><span data-icon="fire"></span><span id="fireText">点击发射</span></button>
+      <button id="skip" data-action="skip" hidden>跳过教学</button>
+    </div>
+  </div>
+</main>
+<div id="veil" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></section></div>
+
+
+
+
+
+
+</body>
+</html>
