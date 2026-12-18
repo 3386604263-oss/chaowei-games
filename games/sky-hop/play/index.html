@@ -36,14 +36,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -->
-  <script type="module" crossorigin src="../../../assets/index-e9sYhuBV.js"></script>
+  <script type="module" crossorigin src="../../../assets/index-BW9k2rPQ.js"></script>
   <link rel="modulepreload" crossorigin href="../../../assets/rolldown-runtime-WkwZ5CU-.js">
   <link rel="modulepreload" crossorigin href="../../../assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="../../../assets/index-BwGkjB4m.css">
+  <link rel="stylesheet" crossorigin href="../../../assets/index-BizkLKmn.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
   <defs>
+    <symbol id="heart" viewBox="0 0 32 32"><path d="M16 28Q-2 16 4 7Q10 0 16 9Q22 0 28 7Q35 16 16 28Z" stroke="#442b2b" fill="#f67265" stroke-linejoin="round" stroke-width="2.4"/><path d="M7 12Q7 8 11 9" stroke="#fff7cc" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="grade" viewBox="0 0 40 40"><path d="M18 4Q20 0 22 4L27 13L37 14Q41 15 37 19L30 26L32 36Q32 39 28 37L20 32L11 37Q7 39 8 35L10 25L3 19Q0 15 4 14L14 13Z" fill="currentColor" stroke="#533a24" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 17L16 16L20 8" stroke="#fff9c1" fill="none" stroke-linecap="round" stroke-width="2.5"/></symbol>
     <symbol id="volume" viewBox="0 0 32 32"><path fill="currentColor" d="M4 12Q4 10 6 10H10L17 4Q19 3 19 6V26Q19 29 17 28L10 22H6Q4 22 4 20Z"/><path d="M23 11Q27 16 23 21M26 6Q34 15 26 26"/></symbol>
     <symbol id="muted" viewBox="0 0 32 32"><path fill="currentColor" d="M3 12Q3 10 5 10H9L16 4Q18 3 18 6V26Q18 29 16 28L9 22H5Q3 22 3 20Z"/><path d="M23 12L30 20 M30 12L23 20"/></symbol>
     <symbol id="question" viewBox="0 0 32 32"><path stroke-width="4.5" d="M9 10C10 1 25 2 24 11C23 17 16 15 16 21"/><circle cx="16" cy="27" r="1.6" fill="currentColor"/></symbol>
@@ -95,6 +97,7 @@ SOFTWARE.
     <button id="help" class="round" aria-label="玩法说明"><svg><use href="#question"/></svg></button>
     <button id="stop" class="round" aria-label="暂停"><svg><use href="#pause"/></svg></button>
     <div id="power-status" aria-live="polite" hidden></div>
+    <div id="scoreline" hidden><svg><use href="#grade"/></svg><b></b></div>
   </header>
   <section id="menu" aria-label="首页">
     <h1 aria-label="蛙跃云端">
@@ -133,7 +136,7 @@ SOFTWARE.
     <div class="book-head">
       <button id="back" class="round" aria-label="返回主页"><svg><use href="#chev"/></svg></button>
       <h2>闯关模式</h2>
-      <span id="cleared"></span>
+      <div class="book-meta"><span id="cleared"></span><button id="energy" aria-label="体力"><svg><use href="#heart"/></svg><b></b></button></div>
     </div>
     <div id="chapters"></div>
     <div class="book-foot">
@@ -149,6 +152,7 @@ SOFTWARE.
     <button id="shoot" class="key" aria-label="星弹键，点按射击，长按连发" hidden><svg><use href="#fire"/></svg></button>
     <button id="right" class="key" aria-label="向右移动"><svg class="flip"><use href="#arrow"/></svg></button>
     <aside id="notice" aria-live="polite" hidden></aside>
+    <aside id="lesson" aria-live="polite" hidden></aside>
   </section>
   <button id="finish" aria-label="跳过庆祝，查看通关结果" hidden><span>轻触继续</span></button>
   <div id="overlay" hidden>
@@ -156,8 +160,14 @@ SOFTWARE.
       <button id="close" class="round" aria-label="关闭"><svg><use href="#cross"/></svg></button>
       <div id="details">
         <h2 id="dialog-title"></h2>
+        <div id="energy-info" hidden>
+          <svg><use href="#heart"/></svg><strong></strong>
+          <p>三星通关奖励 1 点，可超过 5 点。<br>一星或二星通关消耗 1 点。<br>失败重试和无尽模式不消耗体力。</p>
+          <p>体力用完后，看完一次模拟广告就能恢复到 5 点。</p>
+        </div>
         <div id="tips">
           <p><svg><use href="#flag"/></svg><span>跳过终点彩带就能解锁下一关。无尽模式可在首页切换场景，挑战最高纪录。</span></p>
+          <p><svg><use href="#grade"/></svg><span>闯关时小星 100 分，大星 250 分，消灭怪物 50 分。穿环和踩中闪电各 100 分。达到三星目标再冲线，体力加 1，其他通关扣 1。</span></p>
           <p><svg><use href="#arrow"/></svg><span>落地自动跳跃，按住方向键移动。穿过屏幕边缘会从另一侧出现。</span></p>
           <p><svg><use href="#fire"/></svg><span>第 5 关起和无尽模式中，点按中间的星弹键自动瞄准怪物，长按连发。也可轻点画面瞄准。</span></p>
           <p><svg><use href="#star"/></svg><span>集齐 5 颗星获得护盾，能抵挡一次撞击或跌落。护盾不能叠加。</span></p>
@@ -167,6 +177,9 @@ SOFTWARE.
           <p class="keyboard">键盘可用 ← → 移动，空格射击，P 暂停。</p>
         </div>
         <div id="stage-caption" hidden></div>
+        <div id="rating" hidden></div>
+        <div id="scorecard" hidden><strong></strong><span></span></div>
+        <div id="balance" hidden><svg><use href="#heart"/></svg><b></b></div>
         <div id="result"><strong id="meters"></strong> m <div id="summary"></div></div>
         <div id="collection" hidden><svg><use href="#star"/></svg><span></span></div>
         <div id="precision" hidden><svg><use href="#bolt"/></svg><span></span></div>
