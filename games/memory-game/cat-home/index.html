@@ -9,13 +9,16 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="../../../assets/room-CB8LBNVo.webp" as="image">
 <link rel="preload" href="../../../assets/objects-B27aabHn.webp" as="image">
-  <script type="module" crossorigin src="../../../assets/index-Ne-kZPEv.js"></script>
+  <script type="module" crossorigin src="../../../assets/index-DOxll6LL.js"></script>
   <link rel="modulepreload" crossorigin href="../../../assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="../../../assets/index-CDod-kvi.css">
+  <link rel="stylesheet" crossorigin href="../../../assets/index-B14GXLCt.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
+<symbol id="heart" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21C10 19 1.5 13.6 1.5 7.8A5.6 5.6 0 0 1 12 5a5.6 5.6 0 0 1 10.5 2.8C22.5 13.6 14 19 12 21Z"/></symbol>
+<symbol id="hand" viewBox="0 0 36 40"><path d="M11 22V7a3 3 0 1 1 6 0v10-4a3 3 0 0 1 6 0v4-2a3 3 0 0 1 6 0v4-1a2.8 2.8 0 0 1 5.6 0v7q0 5-5 9v3H14v-3L3 23q-2-4 2-5 2-.5 6 4Z" stroke="#6b402c" fill="#fff9dc" stroke-width="2.2"/></symbol>
+<symbol id="firefly" viewBox="0 0 32 32" stroke="#6a401b" stroke-width="1.7"><path d="M15 15Q-1 19 3 8Q8 1 15 15ZM17 15Q33 19 29 8Q24 1 17 15Z" fill="#edfff7"/><ellipse cx="16" cy="21" rx="7.3" ry="8.7" fill="#ffe84c"/><path d="M13 10 10 4M19 10l3-6"/><circle cx="16" cy="12" r="5" fill="#644334"/><path d="M13 22q0 3 3 3" stroke="#fff"/></symbol>
 <symbol id="paw" viewBox="0 0 64 64" fill="currentColor" stroke="none"><ellipse rx="6" ry="9" cx="10" cy="29" transform="rotate(-23 10 29)"/><ellipse rx="7" ry="10" cx="24" cy="17" transform="rotate(-12 24 17)"/><ellipse rx="7" ry="10" cx="41" cy="17" transform="rotate(12 41 17)"/><ellipse rx="6" ry="9" cx="54" cy="29" transform="rotate(23 54 29)"/><path d="M32 29c-6 0-9 5-14 11-5 5-9 14-2 17 5 3 11-1 16-1s11 4 16 1c7-3 3-12-2-17-5-6-8-11-14-11"/></symbol>
 <symbol id="map" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
 <symbol id="volume" viewBox="0 0 24 24"><path d="M11 4 6 9H3v6h3l5 5zM15 8q4 4 0 8M18 4q8 8 0 16"/></symbol>
@@ -35,6 +38,8 @@
     <button id="levels" class="round" aria-label="选择关卡"></button>
     <div id="title"><div id="chapter"></div><h1 id="level"></h1></div>
     <button id="sound" class="round"></button>
+    <button id="energy"></button>
+    <div id="lights" aria-hidden="true"></div>
   </header>
   <section id="stats" aria-label="进度">
     <div class="stat" id="cats"></div>
@@ -42,7 +47,7 @@
     <div class="stat" id="steps"></div>
   </section>
   <div id="pool"><section id="board" aria-label="翻牌区"></section></div>
-  <div id="note" role="status"></div>
+  <div id="coach"><span id="note" role="status"></span><button id="skipGuide" hidden>跳过</button></div>
   <footer>
     <button id="restart" class="round" aria-label="重新开始"></button>
     <button id="peek" class="btn"></button>
