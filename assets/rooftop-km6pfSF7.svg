@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 144" fill="none">
+  <defs>
+    <linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#fff6dd"/><stop offset="1" stop-color="#ffd2aa"/></linearGradient>
+    <linearGradient id="orange" x2=".1" y2="1"><stop stop-color="#ffbd5f"/><stop offset="1" stop-color="#ff8447"/></linearGradient>
+    <linearGradient id="pad" x2=".1" y2="1"><stop stop-color="#a997ff"/><stop offset=".7" stop-color="#6246c8"/><stop offset="1" stop-color="#5b38ac"/></linearGradient>
+    <linearGradient id="wall"><stop stop-color="#776cce" stop-opacity="0"/><stop offset=".5" stop-color="#695abc"/><stop offset="1" stop-color="#504287"/></linearGradient>
+    <linearGradient id="camera" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c3b4f2"/></linearGradient>
+    <g id="spark" fill="#fffad4"><path d="M0-6Q.5-.6 5 0Q.5.6 0 6Q-.5.6-5 0Q-.5-.6 0-6"/></g>
+    <g id="window" fill="#ffe0a3"><rect width="4" height="6" rx="1"/><rect x="8" width="4" height="6" rx="1"/><rect x="8" y="10" width="4" height="6" rx="1"/></g>
+  </defs>
+  <!-- Little neighbourhood at the foot of the rooftop -->
+  <path fill="#ffe3d0" opacity=".48" d="M128 83c5-6 13-9 24-8q16-26 33-3 21-3 29 11zm182-13q13-19 35-15 20-23 35-5 10-4 20 0v20Z"/>
+  <path fill="#8e78c4" opacity=".53" d="M79 144v-22h45v-19h15V89h15v13h32V75h21v43h15V88h24V58h32v39h62V88h26V74h18V63h16v81Z"/>
+  <path fill="#6b5db3" opacity=".8" d="M92 144v-19h31v-13h19v15h12v-22l18-15 18 15v15h10v-17h33v41Zm227 0v-39h37V83h16V57h20v51h8v36Z"/>
+  <g opacity=".81">
+    <use href="#window" x="376" y="64"/><use href="#window" x="376" y="85"/>
+    <use href="#window" x="166" y="107"/><use href="#window" x="126" y="118"/>
+    <use href="#window" x="231" y="92"/><use href="#window" x="189" y="79"/>
+  </g>
+  <path d="M60 144 213 126h187v18Z" fill="url(#wall)"/>
+  <path d="M142 137 210 124h190v7H207Z" fill="#ffcbba"/>
+  <path d="M202 132h198" stroke="#c683ac" stroke-width="2"/>
+  <ellipse cx="305" cy="132" rx="71" ry="5" fill="#39236e" opacity=".42"/>
+  <!-- Small smart camera -->
+  <g stroke="#564482" stroke-width="1.7">
+    <path d="M204 126q0-11 13-11t13 11z" fill="url(#camera)"/>
+    <circle cx="217" cy="103" r="17" fill="url(#camera)"/>
+    <circle cx="220" cy="102" r="12" fill="#433677"/>
+    <circle cx="220" cy="102" r="7" fill="#211e51" stroke="#8c7eef"/>
+  </g>
+  <circle cx="222" cy="100" r="2.6" fill="#fff"/><circle cx="215" cy="105" r="1.4" fill="#77ead4"/>
+  <path d="M211 79q6-6 12 0m-16-5q10-10 20 0" stroke="#fff6d9" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- A tabby, playing a game in the window -->
+  <g stroke="#733d49" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M333 106q24 17 33-4c3-9-5-18 3-22 13-6 19 19 8 35q-16 21-47 7Z" fill="url(#orange)"/>
+    <path d="m366 103 13 5m-21 5 7 11" stroke="#e56c40" stroke-width="5"/>
+    <path d="M254 124q1-48 46-48t48 48Z" fill="url(#orange)"/>
+    <g transform="rotate(-6 298 70)">
+      <path d="M252 56q-5-16 3-35 5-12 30 10 14-3 29 1 25-20 29-11 7 20 1 38c18 39-21 48-49 47-33-1-62-16-43-50Z" fill="url(#fur)"/>
+      <path d="M249 70q0-8 5-14-5-19 2-34 4-10 29 11 13-4 29 1 24-19 28-12 6 20 0 37l3 10q-24 6-44-16-23 24-52 17" fill="url(#orange)" stroke="none"/>
+      <path d="M258 47q-1-9 2-18l14 9Zm66-8 13-10q3 9 0 19Z" fill="#ff8b8d" stroke="none"/>
+      <path d="m293 33 1 10m8-10-1 11m8-10-1 6" stroke="#e97538" stroke-width="4"/>
+      <path d="m245 73-9-4m9 12-10 1m115-8 10-4m-10 11 10 1"/>
+      <g fill="#ff9695" stroke="none"><ellipse cx="266" cy="81" rx="8" ry="4"/><ellipse cx="326" cy="81" rx="8" ry="4"/></g>
+      <ellipse cx="274" cy="71" rx="4" ry="6" fill="#4e3046" stroke="none"/>
+      <circle cx="275" cy="69" r="1.6" fill="white" stroke="none"/>
+      <path d="M312 72q6-8 12 0" stroke-width="3.6"/>
+      <path d="M290 80q6 21 12 0" fill="#fd7f79"/>
+      <path d="M284 78q4 6 12-1 8 7 12 1" fill="#ffdfbd"/>
+      <path d="m293 74 3 3 3-3Z" fill="#713e43"/>
+    </g>
+    <path d="M267 107q3-12 15-10l10 3h12l10-3q12-2 16 11l5 18q0 11-10 7l-11-9h-32l-12 9q-11 4-9-8Z" fill="url(#pad)" stroke="#412967"/>
+    <path d="M271 104q4-7 13-4l8 3h13l9-3q8-2 12 5" stroke="#cec8ff"/>
+    <path d="M275 112h11m-5.5-5.5v11" stroke-width="4.2" stroke="#38275d"/>
+    <path d="M295 115h6" stroke="#483277" stroke-width="3"/>
+    <circle cx="316" cy="108" r="3.4" fill="#ffca59" stroke="none"/><circle cx="322" cy="114" r="3.4" fill="#ff938b" stroke="none"/>
+    <path d="M259 109c9-8 18 3 10 9 6 7-4 16-14 10-9-5-6-15 4-19Z" fill="url(#fur)"/>
+    <path d="M339 109c-9-8-18 3-10 9-6 7 4 16 14 10 9-5 6-15-4-19Z" fill="url(#fur)"/>
+    <path d="m269 118-5-1m65 1 5-1" stroke-width="1.8"/>
+  </g>
+  <g>
+    <use href="#spark" x="175" y="32"/><use href="#spark" x="227" y="48"/>
+    <use href="#spark" x="368" y="38"/><use href="#spark" x="140" y="67"/>
+    <use href="#spark" x="305" y="15"/><use href="#spark" x="122" y="14"/>
+    <circle cx="159" cy="53" r="1.8" fill="white"/><circle cx="392" cy="20" r="1.6" fill="white"/>
+    <circle cx="239" cy="19" r="1.7" fill="white"/><circle cx="355" cy="26" r="1.2" fill="white"/>
+  </g>
+</svg>
