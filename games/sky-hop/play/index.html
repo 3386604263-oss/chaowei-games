@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <title>纸上蹦蹦 · Sky Hop</title>
-  <link rel="icon" href="../../../assets/bunny-BhGv4t_4.svg">
+  <link rel="icon" href="../../../assets/frog-Cq8c81_S.svg">
 <!--
 Movement, platform and projectile logic adapted from:
 https://github.com/takosenpai2687/doodle-jump
@@ -36,10 +36,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -->
-  <script type="module" crossorigin src="../../../assets/index-C252eUni.js"></script>
+  <script type="module" crossorigin src="../../../assets/index-e9sYhuBV.js"></script>
   <link rel="modulepreload" crossorigin href="../../../assets/rolldown-runtime-WkwZ5CU-.js">
   <link rel="modulepreload" crossorigin href="../../../assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="../../../assets/index-Bg0gc2Qv.css">
+  <link rel="stylesheet" crossorigin href="../../../assets/index-BwGkjB4m.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -50,6 +50,8 @@ SOFTWARE.
     <symbol id="infinity" viewBox="0 0 36 32"><path d="M18 16C13 8 3 2 2 16Q2 28 12 22L23 10Q32 3 34 15Q35 27 25 23Z" stroke-width="3.1"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><path d="M6 10V7C6-1 18 0 18 7V10"/><path d="M3 11L21 10L20 21L3 22Z" fill="currentColor"/><path d="M12 15v2" stroke="var(--cream)"/></symbol>
     <symbol id="tick" viewBox="0 0 30 30"><path d="M3 14L11 24Q25 5 28 4" stroke-width="4"/></symbol>
+    <symbol id="bolt" viewBox="0 0 32 32"><path d="M16 2L4 18L13 17L10 30L28 11L19 12L24 2Z" fill="#ffbe27" stroke="#38271c" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 13L17 6" stroke="#fff4aa" stroke-width="2"/></symbol>
+    <symbol id="vortex" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#171327"/><path d="M1 21Q5 -2 25 6Q34 10 29 20M39 19C36 37 9 43 9 24" stroke="#8057ab" stroke-width="3"/></symbol>
     <symbol id="book-icon" viewBox="0 0 32 32"><path d="M3 5H13V14H3ZM19 5H29V14H19ZM3 19H13V28H3ZM19 19H29V28H19Z"/></symbol>
     <symbol id="world0" viewBox="0 0 50 34">
       <circle cx="33" cy="13" r="9" fill="#f1c24e"/><path d="M1 29Q14 10 30 22Q42 18 48 28Z" fill="#aac65c"/><path d="M9 20L5 16M10 20L11 12M30 29L31 25M33 29L36 25"/>
@@ -74,7 +76,6 @@ SOFTWARE.
     <symbol id="cross" viewBox="0 0 32 32"><path stroke-width="4" d="M7 7L25 25M25 7L7 25"/></symbol>
     <symbol id="home-icon" viewBox="0 0 32 32"><path d="M6 14V27H13V20H19V27H26V14M2 16L16 4L30 16" stroke-width="3"/></symbol>
     <symbol id="retry" viewBox="0 0 32 32"><path d="M5 13A11 11 0 1 1 7 23M4 5V14H13" stroke-width="3.5"/></symbol>
-    <symbol id="swap" viewBox="0 0 32 32"><path d="M5 10H27L21 4M27 22H5L11 28" stroke-width="3"/></symbol>
     <symbol id="shield" viewBox="0 0 36 36"><path fill="#76e4ff" d="M18 3L31 8Q32 25 18 33Q4 25 5 8Z"/><path d="M11 16L16 21L25 12" stroke="white" stroke-width="3.5"/></symbol>
     <symbol id="charge" viewBox="0 0 36 36"><path fill="#fffbed" d="M18 3L31 8Q32 25 18 33Q4 25 5 8Z"/><path fill="#ffda45" stroke-width="1.4" d="M18 9L21 14L27 15L23 19L24 24L18 21L12 24L13 19L9 15L15 14Z"/></symbol>
   </defs>
@@ -85,11 +86,15 @@ SOFTWARE.
   <header id="hud">
     <div id="best" class="badge"><svg><use href="#trophy"/></svg><span class="best-label">最高</span><strong>0</strong> m</div>
     <div id="height" class="badge"><svg><use href="#flag"/></svg><strong>0</strong><span id="target"></span> m</div>
-    <div id="stage-info" hidden><span id="stage-label"></span><div id="track"><i></i></div></div>
+    <div id="stage-info" hidden>
+      <span id="stage-label"></span><div id="track"><i></i></div>
+      <span id="bolt-count" hidden><svg><use href="#bolt"/></svg><b></b></span>
+    </div>
     <div id="stars" class="badge"><svg><use href="#star"/></svg><strong>0</strong><span>/5</span></div>
     <button id="sound" class="round" aria-label="关闭音效"><svg><use href="#volume"/></svg></button>
     <button id="help" class="round" aria-label="玩法说明"><svg><use href="#question"/></svg></button>
     <button id="stop" class="round" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+    <div id="power-status" aria-live="polite" hidden></div>
   </header>
   <section id="menu" aria-label="首页">
     <h1 aria-label="纸上蹦蹦">
@@ -132,35 +137,40 @@ SOFTWARE.
     <div id="chapters"></div>
     <div class="book-foot">
       <div id="goal-text"></div>
-      <button id="continue" class="primary"><svg><use href="#play"/></svg><span></span></button>
+      <div id="book-buttons">
+        <button id="preview-finish" class="primary" hidden><svg><use href="#flag"/></svg><span></span></button>
+        <button id="continue" class="primary"><svg><use href="#play"/></svg><span></span></button>
+      </div>
     </div>
   </section>
   <section id="pad" aria-label="游戏按键">
-    <div id="arrows">
-      <button id="left" data-key="-1" class="key" aria-label="向左移动"><svg><use href="#arrow"/></svg></button>
-      <button id="right" data-key="1" class="key" aria-label="向右移动"><svg class="flip"><use href="#arrow"/></svg></button>
-    </div>
-    <button id="shoot" data-key="fire" class="key" aria-label="发射星星，长按连发"><svg><use href="#fire"/></svg></button>
+    <button id="left" class="key" aria-label="向左移动"><svg><use href="#arrow"/></svg></button>
+    <button id="shoot" class="key" aria-label="星弹键，点按射击，长按连发" hidden><svg><use href="#fire"/></svg></button>
+    <button id="right" class="key" aria-label="向右移动"><svg class="flip"><use href="#arrow"/></svg></button>
+    <aside id="notice" aria-live="polite" hidden></aside>
   </section>
-  <aside id="notice" aria-live="polite" hidden></aside>
+  <button id="finish" aria-label="跳过庆祝，查看通关结果" hidden><span>轻触继续</span></button>
   <div id="overlay" hidden>
     <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
       <button id="close" class="round" aria-label="关闭"><svg><use href="#cross"/></svg></button>
       <div id="details">
         <h2 id="dialog-title"></h2>
         <div id="tips">
-          <p><svg><use href="#flag"/></svg><span>闯关时跳过红旗线就能解锁下一关。无尽模式可在首页切换场景，挑战最高纪录。</span></p>
+          <p><svg><use href="#flag"/></svg><span>跳过终点彩带就能解锁下一关。无尽模式可在首页切换场景，挑战最高纪录。</span></p>
           <p><svg><use href="#arrow"/></svg><span>落地自动跳跃，按住方向键移动。穿过屏幕边缘会从另一侧出现。</span></p>
-          <p><svg><use href="#fire"/></svg><span>按住星弹键连发，或轻点画面瞄准。可以踩怪物，记得绕开漩涡。</span></p>
+          <p><svg><use href="#fire"/></svg><span>第 5 关起和无尽模式中，点按中间的星弹键自动瞄准怪物，长按连发。也可轻点画面瞄准。</span></p>
           <p><svg><use href="#star"/></svg><span>集齐 5 颗星获得护盾，能抵挡一次撞击或跌落。护盾不能叠加。</span></p>
+          <p><svg><use href="#bolt"/></svg><span>橙色快板在虚线两端折返。踩中中央的闪电，集齐本关闪电并通关可得徽章。</span></p>
+          <p><svg><use href="#vortex"/></svg><span>黑洞靠近时会亮红圈，碰到内圈才会受伤。星弹打不掉黑洞，可以从屏幕另一侧绕行。</span></p>
+          <p><svg><use href="#world0"/></svg><span>莲花拓宽踏板，磁铁吸星，沙漏让机关减速。救生泡泡能接住一次失足，花火能让星弹分三路射出。</span></p>
           <p class="keyboard">键盘可用 ← → 移动，空格射击，P 暂停。</p>
         </div>
         <div id="stage-caption" hidden></div>
         <div id="result"><strong id="meters"></strong> m <div id="summary"></div></div>
         <div id="collection" hidden><svg><use href="#star"/></svg><span></span></div>
+        <div id="precision" hidden><svg><use href="#bolt"/></svg><span></span></div>
       </div>
       <div id="actions">
-        <button id="hand" class="soft"><svg><use href="#swap"/></svg><span></span></button>
         <button id="action" class="primary"><svg><use href="#play"/></svg><span></span></button>
         <button id="offer" hidden>
           <svg><use href="#retry"/></svg><span></span>
