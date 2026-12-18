@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>蛙跃云端 · Skybound Frog</title>
+  <title>跳跃青蛙 · Skybound Frog</title>
   <link rel="icon" href="../../../assets/frog-Cq8c81_S.svg">
 <!--
 Movement, platform and projectile logic adapted from:
@@ -84,7 +84,7 @@ SOFTWARE.
 </svg>
 <main id="app" data-screen="home">
   <canvas id="paper" aria-hidden="true"></canvas>
-  <canvas id="scene" aria-label="蛙跃云端游戏画面"></canvas>
+  <canvas id="scene" aria-label="跳跃青蛙游戏画面"></canvas>
   <header id="hud">
     <div id="best" class="badge"><svg><use href="#trophy"/></svg><span class="best-label">最高</span><strong>0</strong> m</div>
     <div id="height" class="badge"><svg><use href="#flag"/></svg><strong>0</strong><span id="target"></span> m</div>
@@ -100,18 +100,18 @@ SOFTWARE.
     <div id="scoreline" hidden><svg><use href="#grade"/></svg><b></b></div>
   </header>
   <section id="menu" aria-label="首页">
-    <h1 aria-label="蛙跃云端">
+    <h1 aria-label="跳跃青蛙">
       <svg id="logo" viewBox="0 0 470 147" aria-hidden="true">
         <defs>
           <path id="frog-wa" d="M7 29L36 27L35 58L7 59ZM21 6L21 85M4 89L39 80M34 71L41 89M49 23L87 20M68 6L68 42M44 44L94 41M49 65L88 63M68 51L69 88M43 90L95 87"/>
           <path id="frog-yue" d="M7 12L35 10L34 36L7 38ZM24 38L24 80M24 57L38 55M8 57L9 86M5 88L40 77M86 7Q72 13 49 16M71 12Q72 75 43 93M44 45L94 42M70 46Q78 77 96 89"/>
-          <path id="frog-yun" d="M18 16Q53 14 83 14M5 45Q44 42 95 42M46 45Q32 68 14 86L82 79M68 61L89 92"/>
-          <path id="frog-duan" d="M17 7L21 16M4 27L34 25M10 42L14 72M31 39L24 75M3 84L36 73M44 10L44 26L89 25L89 9M66 3L66 24M39 40L94 38M65 40L59 55M41 91L42 57L91 55L91 91L85 90M58 58L57 88M74 57L74 88"/>
+          <path id="frog-tiao" d="M5 12L31 10L31 35L6 37ZM21 37L21 79M21 56L33 54M6 56L7 84M3 87L35 76M40 22L49 36M40 61L56 50M57 7L57 46Q57 79 38 93M74 6L74 81Q74 90 82 90L90 90Q96 89 96 77M94 20L81 34M81 48L94 60"/>
+          <path id="frog-qing" d="M14 14L86 12M18 28L82 27M5 43L94 41M49 3L49 41M21 92L22 56L78 54L79 92L68 90M23 68L77 66M23 80L78 78"/>
           <g id="wordmark">
-            <use href="#frog-wa" transform="translate(10 16) rotate(-5 50 50)" stroke-width="10"/>
+            <use href="#frog-tiao" transform="translate(10 16) rotate(-5 50 50)" stroke-width="9"/>
             <use href="#frog-yue" transform="translate(126 5) rotate(3 50 50)" stroke-width="10"/>
-            <use href="#frog-yun" transform="translate(239 14) rotate(-5 50 50)" stroke-width="13"/>
-            <use href="#frog-duan" transform="translate(354 4) rotate(4 50 50)" stroke-width="9"/>
+            <use href="#frog-qing" transform="translate(239 14) rotate(-5 50 50)" stroke-width="9"/>
+            <use href="#frog-wa" transform="translate(354 4) rotate(4 50 50)" stroke-width="10"/>
           </g>
         </defs>
         <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
