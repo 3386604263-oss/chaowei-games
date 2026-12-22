@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 960" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".54" stop-color="#f7f6ff"/><stop offset="1" stop-color="#dae3ff"/></linearGradient>
+  <linearGradient id="pearl" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eee9ff"/></linearGradient>
+  <linearGradient id="backHill" x2="0" y2="1"><stop stop-color="#c0c5fa"/><stop offset="1" stop-color="#879ee5"/></linearGradient>
+  <linearGradient id="nearHill" x2="0" y2="1"><stop stop-color="#9f9ee1"/><stop offset="1" stop-color="#7a80cc"/></linearGradient>
+  <g id="cloudlet">
+   <path d="M32 72C-8 72-7 33 27 34C37-6 93-4 103 28C116 18 142 29 140 48C167 43 179 72 144 72Z" fill="#dae5ff"/>
+   <path d="M25 64C0 64-6 40 25 34C33-6 91-9 104 27C119 17 140 27 141 45C170 44 166 65 143 64L117 64Q104 73 93 65Z" fill="#fff"/>
+   <ellipse cx="166" cy="81" rx="16" ry="5" fill="#fff"/>
+  </g>
+  <path id="bird" d="M0 0q12-2 17 7Q24-5 37-6" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4"/>
+  <path id="star" d="M0-14Q2-2 12 0Q2 1 0 15Q-2 2-12 0Q-2-2 0-14Z"/>
+  <g id="slope">
+   <path d="M-100 200C-3 167 56 222 57 284C89 267 148 282 157 327C221 301 260 359 252 394C325 371 354 452 317 461L-44 462Z" fill="url(#haze)" />
+   <path d="M-6 300C58 288 82 341 78 364C136 343 165 388 167 406C220 390 255 433 252 467L-8 478Z" fill="#d5e7ff" opacity=".75"/>
+  </g>
+  <g id="tree">
+   <rect x="-4" y="-15" width="8" height="23" rx="4" fill="#7b7bcb"/>
+   <path d="M-29-15Q-36-16-30-26L-20-42H-22Q-29-43-23-51L-13-68Q-21-66-17-75L-5-96Q0-106 5-96L17-75Q21-66 13-68L23-51Q29-43 22-42H20L30-26Q36-16 29-15Z" fill="currentColor"/>
+   <path d="M0-99L2-21L-26-21L-12-47L-21-48L-7-72L-13-71Z" fill="#fff" opacity=".12"/>
+  </g>
+ </defs>
+ <g opacity=".65">
+  <use xlink:href="#slope" transform="translate(-56 -42) scale(.84 .94)"/>
+  <use xlink:href="#slope" transform="translate(1585 9) scale(-.94 1)"/>
+ </g>
+ <g opacity=".6">
+  <use xlink:href="#cloudlet" transform="translate(362 100) scale(.57)"/>
+  <use xlink:href="#cloudlet" transform="translate(1112 169) scale(.78)"/>
+  <use xlink:href="#cloudlet" transform="translate(178 521) scale(.64)"/>
+  <use xlink:href="#cloudlet" transform="translate(1191 537) scale(1.1)"/>
+ </g>
+ <g stroke="#fff" fill="none" opacity=".51" stroke-linecap="round">
+  <path d="M6 393 H270M1330 485H1500M1150 235H1321M239 569H412" stroke-width="5"/>
+  <path d="M41 404H127 M1288 494H1417 M200 555H228 M1047 236H1096M473 165H514" stroke-width="3"/>
+ </g>
+ <g fill="#fff" opacity=".96">
+  <use xlink:href="#star" transform="translate(113 93) scale(1.04)"/>
+  <use xlink:href="#star" transform="translate(372 238) scale(.82)"/>
+  <use xlink:href="#star" transform="translate(236 463) scale(.72)"/>
+  <use xlink:href="#star" transform="translate(489 616) scale(.88)"/>
+  <use xlink:href="#star" transform="translate(1239 92) scale(.7)"/>
+  <use xlink:href="#star" transform="translate(1161 428) scale(1.4)"/>
+  <use xlink:href="#star" transform="translate(1423 211) scale(.72)"/>
+  <use xlink:href="#star" transform="translate(1346 555) scale(.92)"/>
+  <circle cx="122" cy="114" r="3.5"/><circle cx="211" cy="144" r="4"/><circle cx="287" cy="320" r="4"/>
+  <circle cx="1308" cy="173" r="5"/><circle cx="1120" cy="128" r="3"/><circle cx="1381" cy="620" r="4"/>
+  <circle cx="1191" cy="447" r="5"/><circle cx="59" cy="531" r="5"/><circle cx="356" cy="475" r="4"/>
+ </g>
+ <use xlink:href="#bird" transform="translate(395 502) scale(.84)"/>
+ <use xlink:href="#bird" transform="translate(362 516) scale(.48)"/>
+ <use xlink:href="#bird" transform="translate(1025 115) scale(.87)"/>
+ <use xlink:href="#bird" transform="translate(1002 138) scale(.58)"/>
+ <use xlink:href="#bird" transform="translate(1098 609) scale(.63)"/>
+ <path d="M0 650C43 609 90 593 141 611C181 548 280 572 283 631C354 576 414 642 427 683Q482 665 548 721H933C975 657 1025 693 1054 686C1068 624 1157 584 1195 634C1260 556 1382 594 1392 656Q1441 622 1500 651V968H0Z" fill="url(#pearl)" opacity=".8"/>
+ <path d="M-6 762Q47 711 104 743C211 808 235 572 355 667C431 714 487 823 634 777L759 813L857 752Q980 633 1084 703T1246 683C1289 613 1334 609 1403 665L1500 687V964H-9Z" fill="url(#backHill)"/>
+ <g color="#9c9ddd">
+  <use xlink:href="#tree" transform="translate(258 731) scale(.63)"/>
+  <use xlink:href="#tree" transform="translate(298 737) scale(.82)"/>
+  <use xlink:href="#tree" transform="translate(1220 757) scale(.61)"/>
+  <use xlink:href="#tree" transform="translate(1260 734) scale(.8)"/>
+  <use xlink:href="#tree" transform="translate(1300 703) scale(.58)"/>
+ </g>
+ <path d="M0 721Q142 658 279 730Q349 776 423 752Q572 714 655 821L1011 791C1192 774 1302 695 1500 739V965H0Z" fill="url(#nearHill)"/>
+ <g color="#8084cd">
+  <use xlink:href="#tree" transform="translate(139 766)"/>
+  <use xlink:href="#tree" transform="translate(173 789) scale(.72)"/>
+  <use xlink:href="#tree" transform="translate(321 812) scale(.64)"/>
+  <use xlink:href="#tree" transform="translate(356 812) scale(.76)"/>
+  <use xlink:href="#tree" transform="translate(1187 811) scale(.9)"/>
+  <use xlink:href="#tree" transform="translate(1221 819) scale(.65)"/>
+  <use xlink:href="#tree" transform="translate(1402 783) scale(1.18)"/>
+ </g>
+ <path d="M-90 596C12 540 110 617 100 734C152 705 214 746 209 808C240 774 308 787 319 832C393 784 464 812 486 881Q572 810 633 878L850 878Q896 825 979 874Q1048 797 1133 831C1173 775 1260 782 1278 818C1295 732 1369 706 1413 739C1408 653 1463 601 1556 623L1564 967H-56Z" fill="url(#haze)"/>
+ <path d="M-25 700C13 701 55 758 47 791C121 760 142 823 139 840C194 807 252 853 255 884C314 846 361 891 368 906Q455 858 505 928Q588 883 646 933H832Q922 855 1014 932C1068 869 1145 876 1166 906C1205 849 1242 855 1286 877C1304 820 1367 789 1414 827C1416 767 1478 717 1534 725L1530 973H-30Z" fill="url(#pearl)"/>
+ <path d="M-12 873Q69 802 131 897C190 877 202 910 221 931C256 903 313 932 315 965H-14ZM1500 852Q1407 811 1366 916Q1264 902 1252 964H1500Z" fill="#fff"/>
+</svg>

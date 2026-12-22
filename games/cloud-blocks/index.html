@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#92d7ff">
+<title>云朵方块</title>
+  <script type="module" crossorigin src="../../assets/index-Di4yiv89.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="../../assets/index-CmrgeJyb.css">
+</head>
+<body data-mode="home">
+<div id="land" aria-hidden="true"><i></i><b></b><em></em><s></s></div>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="check" viewBox="0 0 32 32"><path d="M6 16L13 23L26 9" stroke-width="5"/></symbol>
+ <symbol id="lock" viewBox="0 0 32 32"><path d="M9 15V11a7 7 0 0 1 14 0v4" stroke-width="4"/><rect x="4" y="13" width="24" height="16" rx="5" fill="currentColor" stroke="none"/><path d="M16 20v3" stroke="#fff" stroke-width="3.5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 32 32"><path d="M12 6L22 16L12 26" stroke-width="5"/></symbol>
+ <symbol id="infinity" viewBox="0 0 32 32"><path d="M16 16C11 9 8 7 4 11C-1 16 3 25 9 22C15 19 20 5 27 10C32 14 29 24 23 22C20 21 18 19 16 16Z" stroke-width="3.6"/></symbol>
+ <symbol id="aim" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="5" stroke-dasharray="4 5"/></symbol>
+ <symbol id="speed" viewBox="0 0 32 32"><path d="M4 24A13 13 0 1 1 28 24H4M16 20L23 12" stroke-width="3"/><circle cx="16" cy="19" r="2"/></symbol>
+ <symbol id="sound" viewBox="0 0 32 32"><path d="M5 11H10L17 5V27L10 21H5Z" fill="currentColor"/><path d="M21 11Q26 16 21 21M25 6Q34 16 25 26"/></symbol>
+ <symbol id="mute" viewBox="0 0 32 32"><path d="M4 11H9L16 5V27L9 21H4Z" fill="currentColor"/><path d="M22 12L30 20M22 20L30 12"/></symbol>
+ <symbol id="question" viewBox="0 0 32 32"><path d="M9 10C9 1 25 1 23 11C22 16 16 14 16 20" stroke-width="4"/><circle cx="16" cy="26" r="2.3" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="bars" viewBox="0 0 32 32"><path d="M10 7V25M22 7V25" stroke-width="6"/></symbol>
+ <symbol id="play" viewBox="0 0 32 32"><path d="M8 5Q8 2 11 4L28 14Q31 16 28 18L11 28Q8 30 8 27Z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="left" viewBox="0 0 32 32"><path d="M15 6L5 16L15 26M5 16H28" stroke-width="4.5"/></symbol>
+ <symbol id="right" viewBox="0 0 32 32"><path d="M17 6L27 16L17 26M27 16H4" stroke-width="4.5"/></symbol>
+ <symbol id="turn" viewBox="0 0 32 32"><path d="M27 13A11 11 0 1 0 25.5 22M27 4V13H18" stroke-width="3.8"/></symbol>
+ <symbol id="down" viewBox="0 0 32 32"><path d="M16 4V26M5 16L16 27L27 16" stroke-width="4"/></symbol>
+ <symbol id="swap" viewBox="0 0 32 32"><path d="M4 10H27L21 4M28 22H5L11 28" stroke-width="3.5"/></symbol>
+ <symbol id="drop" viewBox="0 0 32 32"><path d="M6 5L16 13L26 5M6 14L16 22L26 14M6 28H26" stroke-width="3.7"/></symbol>
+ <symbol id="movie" viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5"/><path d="M12 11L21 16L12 21Z" fill="currentColor" stroke-width="2"/></symbol>
+ <symbol id="cup" viewBox="0 0 32 32">
+ <path stroke="#ef8c1b" d="M8 8H2Q2 17 11 17M24 8H30Q30 17 21 17M16 20V27M10 28H22" stroke-width="3.5"/>
+ <path d="M7 5H25V11Q25 21 16 22Q7 21 7 11Z" fill="#ffca37" stroke="#ffae25" stroke-width="2"/>
+ <path d="M16 7L17.8 10.5L22 11L19 14L20 18L16 16L12 18L13 14L10 11L14 10.5Z" fill="#fffbe0" stroke="none"/>
+ </symbol>
+ <symbol id="star" viewBox="0 0 32 32"><path d="M16 3L20.5 11L29 12L23 19L24.5 28L16 24L7.5 28L9 19L3 12L11.5 11Z" fill="#ad89ff" stroke="#8563ed" stroke-width="3.8"/><path d="M11 14L13.5 13.5L16 9" stroke="#fbf6ff" stroke-width="2.4"/></symbol>
+ <symbol id="line" viewBox="0 0 32 32"><path d="M5 8H27M5 16H27M5 24H27" stroke="#6f69de" stroke-width="4"/></symbol>
+</defs></svg>
+<main id="home" aria-label="云朵方块选关">
+ <div id="floaters" aria-hidden="true"><canvas id="bluePals" width="400" height="285"></canvas><canvas id="pinkPals" width="400" height="285"></canvas></div>
+ <div id="topbar">
+  <div class="high"><svg><use href="#cup"/></svg>无尽纪录 <b id="record">0</b></div>
+  <nav><button id="homeAudio" aria-label="关闭音效"><svg><use href="#sound"/></svg></button>
+   <button id="help" aria-label="玩法说明"><svg><use href="#question"/></svg></button></nav>
+ </div>
+ <div id="homeLogo" role="img" aria-label="云朵方块"></div>
+ <section id="levelCard" class="panel">
+  <div class="selectTitle"><h1>选择关卡</h1><span><svg><use href="#star"/></svg>已通关 <b id="progress"></b></span></div>
+  <div id="chapterBar">
+   <svg class="panorama" aria-hidden="true" viewBox="0 0 330 72" preserveAspectRatio="none" stroke="none">
+    <g class="sunrise"><circle cx="68" cy="33" r="24" fill="#fff9c9" opacity=".5"/><circle cx="68" cy="33" r="19" fill="#fff"/><circle cx="68" cy="33" r="17" fill="#ffdc54"/><path d="M57 30Q59 22 68 22" stroke="#fff59e" stroke-width="4"/></g>
+    <g class="rainbow"><path d="M33 65a39 39 0 0 1 78 0" stroke="#ff9fae" stroke-width="16"/><path d="M33 65a39 39 0 0 1 78 0" stroke="#ffef8d" stroke-width="7"/><path d="M40 65a32 32 0 0 1 64 0" stroke="#68e9cd" stroke-width="6"/></g>
+    <g class="moon" fill="#fff6af"><path d="M75 9a21 21 0 1 0 17 29A21 21 0 0 1 75 9Z"/><path d="M83 12l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5Z"/></g>
+    <g class="aurora"><path d="M0 60Q90 -22 142 0Q47 35 37 72H0M330 1Q264 1 207 40Q303 8 330 50" fill="#61f6e3" opacity=".5"/><path d="M20 60L68 15L90 44L104 31L135 72H10M200 72L275 14L330 60V72" fill="#bbb3ff"/><path d="M43 39L68 15L81 32L68 27L61 36L57 32Z M243 39L275 14L303 37L278 29L269 37L264 31Z" fill="white"/></g>
+    <path d="M0 50Q36 5 87 54Q110 43 139 72H0M206 72Q246 34 263 45Q300 8 330 24V72" fill="#fff" opacity=".4"/>
+    <path d="M0 36Q22 21 35 46Q58 30 68 52Q89 42 98 63Q115 57 130 72H0M209 72Q222 55 239 60Q248 37 264 48Q278 19 298 31Q310 9 330 22V72" fill="#fff" opacity=".9"/>
+    <path d="M0 57Q23 33 44 59Q58 48 77 72H0M242 72Q261 53 285 60Q309 26 330 49V72" fill="var(--mist)"/>
+    <path d="M260 9l2.4 7.6L270 19l-7.6 2.4L260 29l-2.4-7.6L250 19l7.6-2.4Z M102 9l1.6 5.4L109 16l-5.4 1.6L102 23l-1.6-5.4L95 16l5.4-1.6Z" fill="#fff"/>
+    <circle cx="238" cy="31" r="2.8" fill="white"/><circle cx="280" cy="11" r="2" fill="white"/>
+   </svg>
+   <button id="prevChapter" aria-label="上一章"><svg><use href="#arrow"/></svg></button>
+   <div id="chapter" aria-live="polite"><strong id="chapterName"></strong><div id="chapterDots" aria-hidden="true"></div></div>
+   <button id="nextChapter" aria-label="下一章"><svg><use href="#arrow"/></svg></button>
+  </div>
+  <div id="levelGrid" role="group" aria-label="选择挑战关卡"></div>
+  <div id="levelInfo" aria-live="polite"><span id="speedInfo"><svg><use href="#speed"/></svg><b id="pace"></b></span><span id="aimInfo"><svg><use href="#aim"/></svg><b id="hintInfo"></b></span><span id="lockInfo" hidden><svg><use href="#lock"/></svg><b id="reason"></b></span></div>
+ </section>
+ <div id="launchers">
+  <button id="start" class="primary"><svg><use href="#play"/></svg><span id="startText"></span></button>
+  <button id="endless" aria-label="无尽模式"><span><svg><use href="#infinity"/></svg>无尽模式</span><small>挑战最高分</small></button>
+ </div>
+ <p id="noSave" hidden>当前无法保存进度，离开页面后会重置。</p>
+</main>
+<main id="game" hidden>
+ <header>
+  <div id="logo" role="img" aria-label="云朵方块"></div>
+  <div id="mission"><div><b id="levelName"></b><span id="goalText"></span></div><div class="track"><i id="trackFill"></i></div></div>
+  <nav>
+   <button id="audio" aria-label="关闭音效"><svg><use href="#sound"/></svg></button>
+   <button id="pause" aria-label="暂停"><svg><use href="#bars"/></svg></button>
+  </nav>
+ </header>
+ <section id="playfield">
+  <div class="hud">
+   <aside class="stats panel">
+    <div><span><svg><use href="#star"/></svg>得分</span><strong id="score">0</strong></div>
+    <div><span><svg><use href="#cup"/></svg><b id="bestTitle">最高分</b></span><strong id="best">0</strong></div>
+    <div id="desktopChase" hidden><span><svg><use href="#infinity"/></svg>无尽模式</span><b id="chaseText"></b></div>
+   </aside>
+   <aside class="extra panel">
+    <div><span>下一个</span><canvas id="preview" width="240" height="150" aria-label="下一个方块"></canvas></div>
+    <div class="slot"><button id="hold" aria-label="暂存方块"><span><svg><use href="#swap"/></svg>暂存</span><canvas id="reserve" width="240" height="150" hidden aria-label="已暂存方块"></canvas><i id="emptySlot" aria-hidden="true">＋</i></button></div>
+    <div class="lines"><span><svg><use href="#line"/></svg><b id="linesTitle">已消除</b></span><strong><b id="lines">0</b><small> 行</small></strong></div>
+   </aside>
+  </div>
+  <section class="frame">
+   <canvas id="board" aria-label="方块棋盘。左右拖动，轻点旋转，下滑落下。"></canvas>
+   <div id="points" aria-hidden="true"></div>
+   <div id="banner" aria-live="polite"></div>
+  </section>
+ </section>
+ <section id="controls" aria-label="游戏操作">
+  <button data-act="left"><svg><use href="#left"/></svg>左移</button>
+  <button data-act="right"><svg><use href="#right"/></svg>右移</button>
+  <button data-act="turn"><svg><use href="#turn"/></svg>旋转</button>
+  <button data-act="down"><svg><use href="#down"/></svg>加速</button>
+  <button data-act="drop"><svg><use href="#drop"/></svg>落下</button>
+ </section>
+</main>
+<div class="layer" id="layer" hidden>
+ <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+  <div id="emblem"></div>
+  <h2 id="heading"></h2>
+  <div id="detail"></div>
+  <div role="status" id="notice"></div>
+  <div id="actions"></div>
+ </section>
+</div>
+</body>
+</html>
